@@ -6,6 +6,8 @@ PluginImporter:
   serializedVersion: 1
   iconMap: {}
   executionOrder: {}
+  defineConstraints:
+  - '!ARED_DISABLE_FACEBOOK_SDK'
   isPreloaded: 0
   platformData:
     Android:

@@ -7,6 +7,8 @@ AredCore is a Unity package that provides a set of reusable core modules and emb
 
 ### 1) AutoSheetData
 > **AutoSheetData** helps you fetch and manage structured data (google sheet and excel) and make it usable inside Unity.
+>
+> 📖 [AutoSheetData Documentation](Runtime/AutoSheetData/README.md)
 
 
 
@@ -17,6 +19,18 @@ AredCore is a Unity package that provides a set of reusable core modules and emb
 
 ### 3) LocalNotification
 > **LocalNotification** enables scheduling and managing local notifications on Android and IOS.
+
+
+
+### 4) UIMotion
+> **UIMotion** provides ready-to-use DOTween-powered open/close and looping UI animations for screens (`UiScreenMotion` with root, staggered sequence, and solo element support) and individual UI elements (`UiElementMotion`), including Fade, Slide, Scale, Rotate, Flip, and Point-to-Point Movement.
+
+
+
+### 5) TimeManager
+> **TimeManager** provides reliable, tamper-resistant UTC time for Unity games without a backend server—featuring configurable primary/fallback endpoints, monotonic local timekeeping, clock anomaly detection, and gameplay helpers for IAP validation, daily tasks, and idle earnings.
+>
+> 📖 [TimeManager Documentation](Runtime/TimeManager/README.md)
 
 
 
@@ -39,6 +53,9 @@ AredCore may include or depend on the following external utilities and SDKs (emb
 
 ### NaughtyAttributes
 > https://github.com/dbrizov/NaughtyAttributes
+
+### DOTween
+> https://dotween.demigiant.com/
 
 
 

@@ -1,5 +1,7 @@
 ﻿using UnityEngine;
+#if !ARED_DISABLE_FACEBOOK_SDK
 using Facebook.Unity;
+#endif
 using Ared.Core.Internal;
 
 namespace Ared.Core.Internal
@@ -11,6 +13,7 @@ namespace Ared.Core.Internal
         
         public FacebookAnalyticHandler()
         {
+#if !ARED_DISABLE_FACEBOOK_SDK
             Logger.Log("Is Facebook Initialized: " + FB.IsInitialized);
             
             if (!FB.IsInitialized)
@@ -23,8 +26,12 @@ namespace Ared.Core.Internal
                 // Already initialized, signal an app activation App Event
                 FB.ActivateApp();
             }
+#else
+            Logger.LogWarning("Embedded Facebook SDK is disabled in AredCoreConfig. Skipping Facebook initialization.");
+#endif
         }
-        
+
+#if !ARED_DISABLE_FACEBOOK_SDK
         private void InitCallback()
         {
             if (FB.IsInitialized)
@@ -54,5 +61,6 @@ namespace Ared.Core.Internal
                 Time.timeScale = 1;
             }
         }
+#endif
     }
 }

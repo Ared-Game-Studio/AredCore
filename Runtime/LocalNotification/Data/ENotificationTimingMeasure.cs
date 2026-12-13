@@ -6,4 +6,10 @@
         Minutes,
         Hours
     }
+
+    public enum ENotificationScheduleType
+    {
+        RelativeDelay,
+        ExactTime
+    }
 }

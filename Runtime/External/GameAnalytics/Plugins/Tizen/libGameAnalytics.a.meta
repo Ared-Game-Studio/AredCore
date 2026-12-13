@@ -6,6 +6,8 @@ PluginImporter:
   serializedVersion: 1
   iconMap: {}
   executionOrder: {}
+  defineConstraints:
+  - '!ARED_DISABLE_GAME_ANALYTICS'
   isPreloaded: 0
   platformData:
     Any:

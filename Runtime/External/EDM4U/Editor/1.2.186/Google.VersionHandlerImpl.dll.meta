@@ -10,7 +10,8 @@ PluginImporter:
   serializedVersion: 2
   iconMap: {}
   executionOrder: {}
-  defineConstraints: []
+  defineConstraints:
+  - '!ARED_DISABLE_EDM4U'
   isPreloaded: 0
   isOverridable: 0
   isExplicitlyReferenced: 0

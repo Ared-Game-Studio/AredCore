@@ -22,7 +22,7 @@ namespace Ared.Core.LocalNotification
         [Header("Data")] 
         [SerializeField] private NotificationsConfig notificationsData;
         [Space, Header("Debugging")] 
-        [InfoBox("If true, 'Time' in definitions is treated as Seconds.")] [SerializeField]
+        [InfoBox("If true, relative delay 'Time' in definitions is treated as Seconds (exact-time notifications still use their configured clock time).")] [SerializeField]
         private bool isTestMode;
 
 
@@ -156,8 +156,13 @@ namespace Ared.Core.LocalNotification
 
             CancelAllNotifications();
 
+            if (notificationsData.Notifications == null || notificationsData.Notifications.Length == 0)
+                return;
+
             var filteredNotifications = notificationsData.Notifications
-                .GroupBy(n => new { n.time, n.timingMeasure })
+                .GroupBy(n => n.scheduleType == ENotificationScheduleType.ExactTime
+                    ? (n.scheduleType, 0f, default(ENotificationTimingMeasure), Math.Max(0, n.exactDayOffset), Mathf.Clamp(n.exactHour, 0, 23), Mathf.Clamp(n.exactMinute, 0, 59))
+                    : (n.scheduleType, n.time, n.timingMeasure, 0, 0, 0))
                 .Select(g => g.ElementAt(UnityEngine.Random.Range(0, g.Count())))
                 .ToList();
 
@@ -171,19 +176,8 @@ namespace Ared.Core.LocalNotification
 
         private void ScheduleNotification(NotificationData notifData, NotificationsConfig allData)
         {
-            // Calculate time
-            DateTime fireTime = notifData.timingMeasure switch
-            {
-                ENotificationTimingMeasure.Seconds => DateTime.Now.AddSeconds(notifData.time),
-                ENotificationTimingMeasure.Minutes => DateTime.Now.AddMinutes(notifData.time),
-                ENotificationTimingMeasure.Hours => DateTime.Now.AddHours(notifData.time),
-                _ => DateTime.Now.AddMinutes(notifData.time)
-            };
-
-            if (isTestMode)
-            {
-                fireTime = DateTime.Now.AddSeconds(notifData.time);
-            }
+            DateTime now = DateTime.Now;
+            DateTime fireTime = notifData.CalculateFireTime(now, isTestMode);
 
 #if UNITY_ANDROID
             var notification = new AndroidNotification();
@@ -197,27 +191,36 @@ namespace Ared.Core.LocalNotification
                 notification.LargeIcon = allData.LargeIconID;
 
             var id = AndroidNotificationCenter.SendNotification(notification, allData.AndroidChannelId);
-            Logger.Log($"[NotificationHandler] Scheduled Android notification ID: {id} - FireTime: {fireTime}");
+            Logger.Log($"[NotificationHandler] Scheduled Android notification ID: {id} - FireTime: {fireTime} ({notifData.scheduleType})");
 #endif
 
 #if UNITY_IOS
-            TimeSpan timeInterval = notifData.timingMeasure switch
+            iOSNotificationTrigger trigger;
+            if (notifData.scheduleType == ENotificationScheduleType.ExactTime)
             {
-                ENotificationTimingMeasure.Seconds => TimeSpan.FromSeconds(notifData.time),
-                ENotificationTimingMeasure.Minutes => TimeSpan.FromMinutes(notifData.time),
-                ENotificationTimingMeasure.Hours => TimeSpan.FromHours(notifData.time),
-            };
-
-            if (isTestMode)
-            {
-                timeInterval = TimeSpan.FromSeconds(notifData.time);
+                trigger = new iOSNotificationCalendarTrigger()
+                {
+                    Year = fireTime.Year,
+                    Month = fireTime.Month,
+                    Day = fireTime.Day,
+                    Hour = fireTime.Hour,
+                    Minute = fireTime.Minute,
+                    Second = 0,
+                    Repeats = false
+                };
             }
-
-            var timeTrigger = new iOSNotificationTimeIntervalTrigger()
+            else
             {
-                TimeInterval = timeInterval,
-                Repeats = false
-            };
+                TimeSpan timeInterval = fireTime - now;
+                if (timeInterval < TimeSpan.FromSeconds(1))
+                    timeInterval = TimeSpan.FromSeconds(1);
+
+                trigger = new iOSNotificationTimeIntervalTrigger()
+                {
+                    TimeInterval = timeInterval,
+                    Repeats = false
+                };
+            }
 
             var iosNotification = new iOSNotification()
             {
@@ -228,10 +231,11 @@ namespace Ared.Core.LocalNotification
                 ForegroundPresentationOption = (PresentationOption.Alert | PresentationOption.Sound),
                 CategoryIdentifier = "category_a",
                 ThreadIdentifier = "thread1",
-                Trigger = timeTrigger,
+                Trigger = trigger,
             };
 
             iOSNotificationCenter.ScheduleNotification(iosNotification);
+            Logger.Log($"[NotificationHandler] Scheduled iOS notification - FireTime: {fireTime} ({notifData.scheduleType})");
 #endif
         }
 

@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR
+﻿#if UNITY_EDITOR && !ARED_DISABLE_EDM4U
 using UnityEditor;
 using GooglePlayServices;
 using Ared.Core.Internal;

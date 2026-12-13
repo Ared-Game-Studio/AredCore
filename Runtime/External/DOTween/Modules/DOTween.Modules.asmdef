@@ -1,0 +1,6 @@
+{
+    "name": "DOTween.Modules",
+    "defineConstraints": [
+        "!ARED_DISABLE_DOTWEEN"
+    ]
+}

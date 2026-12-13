@@ -4,6 +4,7 @@
     {
         String,
         Int,
-        Float
+        Float,
+        Enum
     }
 }

@@ -9,6 +9,12 @@ namespace Ared.Core.AutoSheetData.Data
         GoogleSheets,
         Excel
     }
+
+    public enum EEnumSourceMode
+    {
+        GenerateNew,
+        UseExisting
+    }
     
     [CreateAssetMenu(menuName = "AutoSheetData/Spreadsheet Config", fileName = "SpreadsheetConfig")]
     public class SpreadsheetConfig : ScriptableObject
@@ -35,6 +41,12 @@ namespace Ared.Core.AutoSheetData.Data
         {
             public string columnName;
             public EColumnType type = EColumnType.String;
+
+            // Enum configuration (used when type == EColumnType.Enum)
+            public EEnumSourceMode enumMode = EEnumSourceMode.GenerateNew;
+            public string generatedEnumName;
+            public List<string> enumValues = new List<string>();
+            public string existingEnumTypeName;
         }
 
         [Serializable]

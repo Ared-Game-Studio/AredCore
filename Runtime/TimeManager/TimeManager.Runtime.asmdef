@@ -1,0 +1,16 @@
+{
+    "name": "TimeManager.Runtime",
+    "rootNamespace": "Ared.Core",
+    "references": [
+        "GUID:06ff281547f7320439e39b5d6264750a"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,3 +1,6 @@
 {
-	"name": "GameAnalytics.Runtime"
+    "name": "GameAnalytics.Runtime",
+    "defineConstraints": [
+        "!ARED_DISABLE_GAME_ANALYTICS"
+    ]
 }

@@ -7,5 +7,6 @@
         Analytics,
         LocalNotification,
         AudioManager,
+        TimeManager,
     }
 }

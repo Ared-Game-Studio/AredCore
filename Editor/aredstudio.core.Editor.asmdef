@@ -2,7 +2,9 @@
     "name": "aredstudio.core.Editor",
     "rootNamespace": "Ared.Core",
     "references": [
-        "GUID:06ff281547f7320439e39b5d6264750a"
+        "GUID:06ff281547f7320439e39b5d6264750a",
+        "GUID:a4d9c1f0e8b247c691e5b3a7c8d20f41",
+        "GUID:b7e3a2c9d4f148b5a6c2e9f0d1b34a82"
     ],
     "includePlatforms": [
         "Editor"
