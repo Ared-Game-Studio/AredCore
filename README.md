@@ -34,6 +34,14 @@ AredCore is a Unity package that provides a set of reusable core modules and emb
 
 
 
+### 6) Agent Toolkit (Editor only)
+
+Open **Ared > Agent Toolkit > Open Dashboard**. **Check for Updates** downloads `agent-toolkit.zip` from the latest private [AgentToolkit release](https://github.com/Ared-Game-Studio/AgentToolkit/releases/latest). Unity needs GitHub CLI (`gh`) on its PATH and read access via `gh auth login`. Alternatively download the release asset in a browser and use **Open Release ZIP**. Only use trusted studio releases, not the source archive. No credentials are stored by the package.
+
+Review the version and file list before choosing **Install Guidelines and Skills** or **Synchronize**. The menu shortcuts only open a preview. No download or project write runs at startup. **Validate Installation** checks local files offline against `.agents/ared-toolkit.lock`. Review and commit the lock with the guidelines, instructions, skills and notices. Other contributors and cloud agents then need only the repository.
+
+`AGENTS.md` is managed as one file, never split or appended. A differing existing file or edited managed file blocks synchronization. Back up changes and reconcile them with the studio release before retrying. Missing files can be restored; retired files are removed only if unchanged. After an interrupted update, review the working tree and preview the same release again. Installing locally does not enroll the project in automatic PRs.
+
 ## External Packages & Libraries
 
 AredCore may include or depend on the following external utilities and SDKs (embedded or integrated as dependencies):
